@@ -38,7 +38,7 @@ created: 2026-04-06
 ingredients:
   - 1 oz limoncello
   - ½ oz Aperol
-  - ¼ oz simple syrup
+  - ½ oz simple syrup
   - ¼ oz fresh lemon juice
   - 2 oz Prosecco
   - ½ oz seltzer
@@ -48,7 +48,7 @@ steps:
   - Strain into a wine glass over ice
   - Top with Prosecco and seltzer, stir gently
 batch:
-  yield: "My 6x batch from the card:"
+  yield: "Makes 6 servings (my batch from the card):"
   ingredients:
     - 6 oz limoncello
     - 3 oz Aperol
