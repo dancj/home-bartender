@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file. The format 
 Versions follow [CalVer](https://calver.org/) in the form `YYYY.M.D.N`, where `N` is a same-day release counter starting at `1`. The release workflow tags `release-<version>` on `main` and opens a `docs:` PR back to `staging` with the new entry — a human merges that PR so the entry rides the next release.
 
 ## [Unreleased]
+## [2026.12.22.2] - 2026-12-22
+
+- #293 — fix(recipe): single-drink specs for Freezer Door Paper Plane and Spritz (@dancj)
+- #292 — feat(batch): scale a batch from the amount of one ingredient you have (@dancj)
+- #290 — docs: update CHANGELOG for release 2026.12.22.1 (@app/github-actions)
 ## [2026.12.22.1] - 2026-12-22
 
 - #288 — feat(recipe): add Pomegranate Mule (@dancj)
