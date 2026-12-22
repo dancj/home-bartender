@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file. The format 
 Versions follow [CalVer](https://calver.org/) in the form `YYYY.M.D.N`, where `N` is a same-day release counter starting at `1`. The release workflow tags `release-<version>` on `main` and opens a `docs:` PR back to `staging` with the new entry — a human merges that PR so the entry rides the next release.
 
 ## [Unreleased]
+## [2026.12.22.1] - 2026-12-22
+
+- #288 — feat(recipe): add Pomegranate Mule (@dancj)
+- #287 — feat(recipe): add Peanut Butter Cup Old Fashioned (@dancj)
+- #285 — docs: update CHANGELOG for release 2026.11.29.1 (@app/github-actions)
 ## [2026.11.29.1] - 2026-11-29
 
 - #284 — feat(recipe): add Cranberry Bourbon Sour (@dancj)
