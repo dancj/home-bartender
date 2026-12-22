@@ -4,13 +4,13 @@ blurb: "Bourbon, peanut butter whiskey, and chocolate liqueur, batched and pre-d
 category: original
 publish: true
 glass: rocks
-method: built
+method: stirred
 ice: large-cube
 roots: [old-fashioned]
 spirits:
   - bourbon
   - whiskey
-format: batch
+format: single
 flavors:
   - chocolate
   - nutty
@@ -20,22 +20,26 @@ flavors:
 tags: []
 occasions: [batch-friendly]
 ingredients:
-  - 8 oz bourbon
-  - 8 oz peanut butter whiskey (e.g. Skrewball)
-  - 4 oz chocolate liqueur (e.g. Cioccolato)
-  - 16 dashes cocoa bitters
-  - 4 oz filtered water, for dilution
+  - 1 oz bourbon
+  - 1 oz peanut butter whiskey (e.g. Skrewball)
+  - ½ oz chocolate liqueur (e.g. Cioccolato)
+  - 2 dashes cocoa bitters
 steps:
-  - Using a funnel, add all ingredients to a 750 ml or larger freezer-safe bottle.
-  - Seal tightly and invert the bottle several times to combine.
-  - Freeze for at least 4–6 hours, until thoroughly chilled.
-  - To serve, pour 3 oz over a large cube in a rocks glass.
+  - Combine all ingredients in a mixing glass with ice.
+  - Stir until chilled and diluted, about 20–30 seconds.
+  - Strain over a large cube in a rocks glass.
 abv:
   ingredients:
     peanut butter whiskey: 35
-    water: 0
 batch:
-  yield: Makes 8 servings.
+  yield: "Makes 8 servings:"
+  ingredients:
+    - 8 oz bourbon
+    - 8 oz peanut butter whiskey (e.g. Skrewball)
+    - 4 oz chocolate liqueur (e.g. Cioccolato)
+    - 16 dashes cocoa bitters
+    - 4 oz filtered water, for dilution
+  instructions: Using a funnel, add everything to a 750 ml or larger freezer-safe bottle. Seal tightly and invert several times to combine. Freeze for at least 4–6 hours. To serve, pour 3 oz over a large cube in a rocks glass.
 attribution:
   creator: ""
   bar: ""
@@ -53,6 +57,6 @@ created: 2026-12-21
 
 Inspired by a peanut butter whiskey Old Fashioned at a bar in St. Petersburg, Florida. The bar's recipe wasn't available, so this spec was worked out at home.
 
-Per serving: 1 oz bourbon, 1 oz peanut butter whiskey, ½ oz chocolate liqueur, 2 dashes cocoa bitters, and ½ oz water. No sugar or syrup: the peanut butter whiskey is sweet enough on its own.
+No sugar or syrup: the peanut butter whiskey is sweet enough on its own.
 
-The water stands in for the dilution you'd get from stirring with ice. If the bottle turns slushy in a very cold freezer, give it a shake before pouring.
+In the batch, the water stands in for the dilution you'd get from stirring with ice. If the bottle turns slushy in a very cold freezer, give it a shake before pouring.
