@@ -7,7 +7,7 @@ const LEAD_RE = new RegExp(String.raw`^(${NUM})(?:(\s*[–-]\s*)(${NUM}))?(\s+)(
 const PAREN_RE = new RegExp(String.raw`\((~?)(${NUM})(\s*)([a-zA-Z]+)\)`, 'g');
 const PLURALS: Record<string, string> = { cup: 'cups', dash: 'dashes', bottle: 'bottles', serving: 'servings' };
 const SINGULARS = Object.fromEntries(Object.entries(PLURALS).map(([s, p]) => [p, s]));
-const QUARTER_UNITS = new Set(['oz', 'cup', 'cups', 'tsp', 'bottle', 'bottles']);
+const QUARTER_UNITS = new Set(['oz', 'cup', 'cups', 'tsp', 'bottle', 'bottles', 'serving', 'servings']);
 
 function num(s: string): number {
   const frac = FRACTIONS[s.at(-1)!] ?? 0;
@@ -51,9 +51,16 @@ export function scaleLine(line: string, factor: number): string {
   return `${amount}${space}${inflect(unit, high ?? low)}${rest}`;
 }
 
-/** "Makes 8 servings:" at 12 → "Makes 12 servings:". */
+/** "Makes 8 servings:" at 12 → "Makes 12 servings:"; fractional counts round to quarters. */
 export function scaleYield(yieldText: string, servings: number): string {
-  return yieldText.replace(/(\d+)(\s+)servings?/i, (_, __, sp) =>
-    `${servings}${sp}${servings === 1 ? 'serving' : 'servings'}`
-  );
+  const v = fmt(servings, 'servings');
+  return yieldText.replace(/(\d+)(\s+)servings?/i, (_, __, sp) => `${v}${sp}${inflect('servings', v)}`);
+}
+
+/** "8 oz peanut butter whiskey (e.g. Skrewball)" → { qty: 8, unit: 'oz', name: 'peanut butter whiskey' }; null for ranges or no amount. */
+export function leadAmount(line: string): { qty: number; unit: string; name: string } | null {
+  const m = line.match(LEAD_RE);
+  if (!m || m[3]) return null;
+  const name = line.slice(m[0].length).replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim();
+  return { qty: num(m[1]), unit: m[5], name };
 }

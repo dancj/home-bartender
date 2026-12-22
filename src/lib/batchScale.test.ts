@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { baseServings, scaleLine, scaleYield } from './batchScale';
+import { baseServings, leadAmount, scaleLine, scaleYield } from './batchScale';
 
 describe('baseServings', () => {
   it('reads the serving count from the yield line', () => {
@@ -67,5 +67,27 @@ describe('scaleYield', () => {
 
   it('uses the singular for one serving', () => {
     expect(scaleYield('Makes 8 servings:', 1)).toBe('Makes 1 serving:');
+  });
+
+  it('shows fractional counts in quarters', () => {
+    expect(scaleYield('Makes 8 servings:', 7.5)).toBe('Makes 7½ servings:');
+    expect(scaleYield('Makes 8 servings:', 5.3)).toBe('Makes 5¼ servings:');
+  });
+});
+
+describe('leadAmount', () => {
+  it('reads the amount, unit, and name of a batch line', () => {
+    expect(leadAmount('8 oz peanut butter whiskey (e.g. Skrewball)')).toEqual({
+      qty: 8,
+      unit: 'oz',
+      name: 'peanut butter whiskey',
+    });
+    expect(leadAmount('1½ oz fresh lime juice')).toEqual({ qty: 1.5, unit: 'oz', name: 'fresh lime juice' });
+    expect(leadAmount('16 dashes cocoa bitters')).toEqual({ qty: 16, unit: 'dashes', name: 'cocoa bitters' });
+  });
+
+  it('returns null for ranges and lines without a leading amount', () => {
+    expect(leadAmount('2–3 dashes bitters')).toBeNull();
+    expect(leadAmount('Basil leaves for each serving')).toBeNull();
   });
 });
